@@ -1,0 +1,10 @@
+# Core (CPU, local development) - Python 3.11
+numpy
+opencv-python-headless
+Pillow
+scikit-learn
+scikit-image
+joblib
+# Deep features (CLIP + DINOv2) run on Google Colab; not installed locally:
+# torch
+# transformers

@@ -1,0 +1,6 @@
+# Local CPU-only deep features (CLIP + DINOv2 inference) for running a model
+# trained on Colab. CPU wheels: small, no CUDA; the 2 GB MX350 is not used.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+transformers
+tqdm
