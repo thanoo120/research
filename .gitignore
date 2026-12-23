@@ -1,0 +1,74 @@
+# AAWF repository protection (added 2026-12-05).
+# NOTE: .gitignore only affects UNTRACKED files. Files already tracked in HEAD or staged in the index are NOT protected by it
+# (see indicator_v2/REPO_AUDIT.md). Adding a new file under an ignored path needs an explicit `git add -f`.
+
+# --- credentials, keys, environment files
+.env
+.env.*
+*.env
+**/secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+.netrc
+kaggle.json
+client_secret*.json
+credentials*.json
+service_account*.json
+*token*.txt
+.huggingface/
+hf_token*
+
+# --- private backups and personal data
+Backup/
+external_cases/
+**/app_runs/
+indicator_v1/outputs/
+indicator_v2/outputs/
+
+# --- private / restricted / generated datasets (keep manifests only, under indicator_v2/datasets/manifests/)
+/data/
+ai_detection_module/data/resources/*.json
+/dist/
+experiments/**/laptop/
+experiments/**/dist/
+indicator_v1/data_dev/
+indicator_v2/data/
+indicator_v2/sealed_test/
+**/sealed_test/
+
+# --- model caches and large artifacts
+/models/
+**/hf_cache/
+**/hf_cache_cfg/
+**/hf_home/
+**/.cache/
+indicator_v1/cache/
+indicator_v1/devgen_features/
+indicator_v1/models/devgen_features/
+indicator_v1/models/patch_rf_v1/
+indicator_v1/local_cmp_40src/
+indicator_v2/features_cache/
+indicator_v2/models/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.npz
+*.tar
+*.7z
+
+# --- environments and build noise
+.venv/
+**/.venv/
+envs/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# --- V2 final results (added 2026-12-11): sealed test copy, frozen models, evaluation outputs. Never staged.
+#     A results file may be added deliberately with  git add -f v2_final_results/results/<file>  (never sealed_v2/).
+/v2_final_results/
